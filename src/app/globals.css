@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: toggled manually via ThemeProvider, not just
+   `prefers-color-scheme`, so the user preference (saved locally) wins. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* warm off-white page + dark charcoal ink, subtle clay accent */
+  --color-paper: #f7f3ec;
+  --color-paper-raised: #fffdf9;
+  --color-ink: #262220;
+  --color-ink-muted: #6b6259;
+  --color-border: #e7e0d4;
+  --color-accent: #b5603a;
+  --color-accent-ink: #fffaf5;
+  --color-accent-soft: #b5603a1f;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+.dark {
+  --color-paper: #17150f;
+  --color-paper-raised: #211e18;
+  --color-ink: #f3efe7;
+  --color-ink-muted: #b2a89c;
+  --color-border: #35312a;
+  --color-accent: #e0875c;
+  --color-accent-ink: #1a1209;
+  --color-accent-soft: #e0875c26;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-paper: var(--color-paper);
+  --color-paper-raised: var(--color-paper-raised);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Large, forgiving touch targets everywhere by default. */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+

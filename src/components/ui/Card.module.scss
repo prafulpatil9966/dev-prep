@@ -1,0 +1,19 @@
+// Subtle hover/press physics that are awkward to express as Tailwind
+// utility chains — a good example of "SCSS where necessary".
+.card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  box-shadow: 0 1px 2px rgba(38, 34, 32, 0.04);
+}
+
+.interactive {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgba(38, 34, 32, 0.18);
+    border-color: var(--color-accent);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px -4px rgba(38, 34, 32, 0.16);
+  }
+}
