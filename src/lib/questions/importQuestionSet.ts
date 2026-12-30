@@ -12,6 +12,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+export function parseQuestionSetDocuments(json: string, setIdFallback: string): QuestionSetDocument[] {
+  const parsed: unknown = JSON.parse(json);
+  if (isRecord(parsed) && Array.isArray(parsed.sets)) {
+    return parsed.sets.map((set, setIndex) =>
+      parseQuestionSetJson(JSON.stringify(set), `${setIdFallback}-${setIndex + 1}`)
+    );
+  }
+  return [parseQuestionSetJson(json, setIdFallback)];
+}
+
 export function parseQuestionSetJson(json: string, setIdFallback: string): QuestionSetDocument {
   const parsed: unknown = JSON.parse(json);
   if (!isRecord(parsed)) throw new Error("The JSON root must be an object.");
@@ -57,7 +67,12 @@ export function parseQuestionSetJson(json: string, setIdFallback: string): Quest
       revisionNotes: typeof raw.revisionNotes === "string"
         ? raw.revisionNotes
         : "No revision notes were provided in the imported JSON.",
-      contentStatus: raw.contentStatus === "original" ? "original" : "placeholder",
+      contentStatus:
+        raw.contentStatus === "original"
+          ? "original"
+          : raw.contentStatus === "enhanced"
+            ? "enhanced"
+            : "placeholder",
       tags: Array.isArray(raw.tags)
         ? raw.tags.filter((tag): tag is string => typeof tag === "string")
         : [id, "imported"],

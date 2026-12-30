@@ -8,11 +8,13 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: APP_NAME,
     short_name: APP_SHORT_NAME,
+    id: "/",
     description: APP_DESCRIPTION,
     start_url: "/",
     scope: "/",
     display: "standalone",
-    orientation: "portrait",
+    orientation: "any",
+    categories: ["education", "productivity"],
     background_color: "#f7f3ec",
     theme_color: "#f7f3ec",
     icons: [

@@ -1,20 +1,16 @@
 import type { Question } from "@/types/question";
-import { SAMPLE_QUESTIONS } from "@/data/questions/sample";
-import { SET_A_QUESTIONS } from "@/data/questions/set-a";
-import { SET_B_QUESTIONS } from "@/data/questions/set-b";
-import { SET_C_QUESTIONS } from "@/data/questions/set-c";
+import { SUPPLIED_QUESTIONS } from "@/data/questions/supplied";
 
 /** Aggregated built-in question bank. Imported sets are merged at runtime
  * through QuestionSetDocument questions and must use the same data shape. */
-export const QUESTIONS: Question[] = [
-  ...SAMPLE_QUESTIONS,
-  ...SET_A_QUESTIONS,
-  ...SET_B_QUESTIONS,
-  ...SET_C_QUESTIONS,
-];
+export const QUESTIONS: Question[] = SUPPLIED_QUESTIONS;
 
 export function mergeImportedQuestions(importedSets: { questions: Question[] }[]): Question[] {
-  return [...QUESTIONS, ...importedSets.flatMap((set) => set.questions)];
+  const unique = new Map<string, Question>();
+  for (const question of [...QUESTIONS, ...importedSets.flatMap((set) => set.questions)]) {
+    unique.set(question.id, question);
+  }
+  return Array.from(unique.values());
 }
 
 export function getQuestionBySlug(slug: string): Question | undefined {

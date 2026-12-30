@@ -135,3 +135,34 @@ for (const t of targets) {
   writeFileSync(path.join(outDir, t.file), renderIcon(t));
   console.log("generated", t.file);
 }
+
+const startupWidth = 1170;
+const startupHeight = 2532;
+const startupTileSize = 280;
+const startupGlyphBox = startupTileSize * 0.5;
+const startupCell = startupGlyphBox / Math.max(GLYPH_W, GLYPH_H);
+const startupGlyphPixelW = startupCell * GLYPH_W;
+const startupGlyphPixelH = startupCell * GLYPH_H;
+const startupTileX = (startupWidth - startupTileSize) / 2;
+const startupTileY = (startupHeight - startupTileSize) / 2;
+const startupGlyphX = (startupWidth - startupGlyphPixelW) / 2;
+const startupGlyphY = (startupHeight - startupGlyphPixelH) / 2;
+
+writeFileSync(
+  path.join(outDir, "apple-startup.png"),
+  encodePNG(startupWidth, startupHeight, (x, y) => {
+    const insideTile =
+      x >= startupTileX && x < startupTileX + startupTileSize &&
+      y >= startupTileY && y < startupTileY + startupTileSize;
+    if (insideTile) {
+      const gx = Math.floor((x - startupGlyphX) / startupCell);
+      const gy = Math.floor((y - startupGlyphY) / startupCell);
+      if (gx >= 0 && gx < GLYPH_W && gy >= 0 && gy < GLYPH_H && GLYPH[gy][gx] === "1") {
+        return [...PAPER, 255];
+      }
+      return [...CHARCOAL, 255];
+    }
+    return [...PAPER, 255];
+  })
+);
+console.log("generated apple-startup.png");

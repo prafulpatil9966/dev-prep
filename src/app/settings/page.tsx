@@ -17,7 +17,7 @@ import { resetAllBookmarks } from "@/lib/storage/progress";
 import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/lib/constants";
 import { useImportedQuestionSets } from "@/hooks/useImportedQuestionSets";
-import { parseQuestionSetJson } from "@/lib/questions/importQuestionSet";
+import { parseQuestionSetDocuments } from "@/lib/questions/importQuestionSet";
 
 const FONT_SIZE_OPTIONS: { value: FontSizePreference; label: string }[] = [
   { value: "small", label: "Small" },
@@ -49,9 +49,10 @@ export default function SettingsPage() {
 
   async function handleQuestionSetImport(file: File) {
     try {
-      const set = parseQuestionSetJson(await file.text(), `imported-${Date.now()}`);
-      await importSet(set);
-      setImportStatus(`Imported ${set.title} with ${set.questions.length} questions.`);
+      const importedSets = parseQuestionSetDocuments(await file.text(), `imported-${Date.now()}`);
+      for (const set of importedSets) await importSet(set);
+      const questionCount = importedSets.reduce((total, set) => total + set.questions.length, 0);
+      setImportStatus(`Imported ${importedSets.length} set${importedSets.length === 1 ? "" : "s"} with ${questionCount} questions.`);
     } catch (error) {
       setImportStatus(error instanceof Error ? error.message : "Could not import this JSON file.");
     }

@@ -15,6 +15,7 @@ if (!existsSync(outDir)) {
 }
 
 const routes = new Set();
+const assets = new Set();
 
 function walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -24,10 +25,14 @@ function walk(dir) {
       walk(full);
       continue;
     }
-    if (!entry.endsWith(".html")) continue;
     const relative = path.relative(outDir, full).split(path.sep).join("/");
+    if (relative.startsWith("_next/") || relative.startsWith("icons/")) {
+      assets.add("/" + relative);
+    }
+    if (!entry.endsWith(".html")) continue;
     const route = relative === "index.html" ? "/" : "/" + relative.replace(/\/index\.html$/, "").replace(/\.html$/, "");
     routes.add(route);
+    if (relative !== "index.html") routes.add("/" + relative);
   }
 }
 
@@ -36,7 +41,8 @@ walk(outDir);
 const manifest = {
   generatedAt: new Date().toISOString(),
   routes: Array.from(routes).sort(),
+  assets: Array.from(assets).sort(),
 };
 
 writeFileSync(path.join(outDir, "precache-manifest.json"), JSON.stringify(manifest, null, 2));
-console.log(`[precache-manifest] wrote ${manifest.routes.length} routes to out/precache-manifest.json`);
+console.log(`[precache-manifest] wrote ${manifest.routes.length} routes and ${manifest.assets.length} assets to out/precache-manifest.json`);

@@ -1,5 +1,5 @@
 import type { Question, QuestionDifficulty } from "@/types/question";
-import { QUESTIONS } from "@/data/questions";
+import { SUPPLIED_QUESTIONS, SUPPLIED_SETS } from "@/data/questions/supplied";
 
 export interface QuestionSet {
   id: string;
@@ -17,35 +17,17 @@ export interface QuestionSet {
  * category — as more questions are imported into that category, the set's
  * count and completion automatically grow with it.
  */
-export const QUESTION_SETS: QuestionSet[] = [
-  {
-    id: "set-a",
-    label: "Set A",
-    title: "React Fundamentals",
-    description: "Components, JSX, props, rendering and the virtual DOM.",
-    rangeLabel: "Questions 1–10",
-    categoryId: "core-react",
-  },
-  {
-    id: "set-b",
-    label: "Set B",
-    title: "React Hooks",
-    description: "useState, useEffect, custom hooks and the rules of hooks.",
-    rangeLabel: "Questions 11–20",
-    categoryId: "hooks",
-  },
-  {
-    id: "set-c",
-    label: "Set C",
-    title: "JavaScript for React",
-    description: "The JavaScript fundamentals every React interview assumes you know.",
-    rangeLabel: "Questions 21–30",
-    categoryId: "javascript-for-react",
-  },
-];
+export const QUESTION_SETS: QuestionSet[] = SUPPLIED_SETS.map((set) => ({
+  id: set.id,
+  label: set.label,
+  title: set.title,
+  description: set.description,
+  rangeLabel: set.rangeLabel,
+  categoryId: set.categoryId,
+}));
 
 export function getSetQuestions(set: QuestionSet): Question[] {
-  return QUESTIONS.filter((q) => q.setId === set.id || q.categoryId === set.categoryId);
+  return SUPPLIED_QUESTIONS.filter((q) => q.setId === set.id || q.categoryId === set.categoryId);
 }
 
 /** Easy / Medium / Hard collections — built from whatever difficulty-tagged
@@ -63,5 +45,5 @@ export const DIFFICULTY_COLLECTIONS: DifficultyCollection[] = [
 ];
 
 export function getCollectionQuestions(collection: DifficultyCollection): Question[] {
-  return QUESTIONS.filter((q) => q.difficulty === collection.id);
+  return SUPPLIED_QUESTIONS.filter((q) => q.difficulty === collection.id);
 }

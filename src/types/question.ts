@@ -9,7 +9,7 @@ export interface Category {
   icon: string;
 }
 
-export type QuestionContentStatus = "original" | "placeholder";
+export type QuestionContentStatus = "original" | "enhanced" | "placeholder";
 
 export interface Question {
   id: string;

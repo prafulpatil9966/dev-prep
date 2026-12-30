@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { WifiOff } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { EmptyState } from "@/components/ui/EmptyState";
 
@@ -15,6 +17,9 @@ export default function OfflinePage() {
         title="You're offline"
         description="This page hasn't been saved to your device yet. Reconnect and open it once — it'll be available offline from then on."
       />
+      <div className="mt-6 flex justify-center">
+        <Link href="/"><Button variant="secondary">Go to saved home</Button></Link>
+      </div>
     </PageContainer>
   );
 }

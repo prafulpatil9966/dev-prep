@@ -1,0 +1,1565 @@
+{
+  "sets": [
+    {
+      "id": "set-1",
+      "label": "Set 1",
+      "title": "React Fundamentals",
+      "description": "Foundations of React, Hooks and JavaScript.",
+      "rangeLabel": "Questions 1–30",
+      "categoryId": "fundamentals",
+      "questions": [
+        {
+          "id": "set-1-q-01",
+          "slug": "set-1-q-01",
+          "setPosition": 1,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is React, and what problems does it solve?",
+          "answer": "React is a JavaScript library for building user interfaces from reusable components. It helps manage complex, interactive UIs through declarative rendering, component composition, and state-driven updates. React updates the parts of the UI affected by data changes rather than requiring developers to manipulate the DOM manually.",
+          "explanation": "A component describes what the UI should look like for its current props and state. When data changes, React renders the component again and reconciles the result with the previous tree. React is primarily a UI library; routing and data fetching are usually handled by additional tools.",
+          "codeExample": "function Welcome({ name }) { return <h1>Hello, {name}</h1>; }",
+          "revisionNotes": "Declarative UI; reusable components; one-way data flow; state-driven rendering.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-02",
+          "slug": "set-1-q-02",
+          "setPosition": 2,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is the difference between a library and a framework?",
+          "answer": "A library provides functions or tools that your application calls when needed. A framework provides a broader application structure and often controls the flow of execution, calling your code at defined extension points. React is commonly described as a UI library because developers choose surrounding tools such as routing and data fetching.",
+          "explanation": "The distinction is often described as inversion of control. With a library, the application usually decides when to call it. With a framework, the framework typically orchestrates lifecycle and application structure. Frameworks can include libraries, and the boundary is not always absolute.",
+          "codeExample": "// React library usage\nroot.render(<App />);",
+          "revisionNotes": "Library: you call it. Framework: it often calls your code.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-03",
+          "slug": "set-1-q-03",
+          "setPosition": 3,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is JSX, and how does it work?",
+          "answer": "JSX is a syntax extension that lets you write HTML-like markup inside JavaScript. It is transformed by a compiler such as Babel or the TypeScript compiler into JavaScript calls that create React elements. JSX is optional, but it makes component trees easier to read and maintain.",
+          "explanation": "JSX expressions use JavaScript braces for dynamic values. JSX attributes use camelCase names, and components must return a single parent element or a Fragment. JSX is not HTML; it is syntax compiled into JavaScript.",
+          "codeExample": "const element = <h1 className=\"title\">Hello</h1>;",
+          "revisionNotes": "JSX is compiled; use braces for expressions; component names start uppercase.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-04",
+          "slug": "set-1-q-04",
+          "setPosition": 4,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is the Virtual DOM?",
+          "answer": "The Virtual DOM is a conceptual in-memory representation of the UI. React creates element descriptions during rendering and compares the new tree with the previous one to determine what needs to change in the host environment, such as the browser DOM.",
+          "explanation": "The Virtual DOM is not automatically faster than every direct DOM operation. Its value is that it supports declarative UI updates and lets React coordinate changes consistently. Reconciliation determines how the rendered tree should be updated.",
+          "codeExample": "const view = <button>Save</button>; // React element description",
+          "revisionNotes": "In-memory UI description; reconciliation; not a literal second browser DOM.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-05",
+          "slug": "set-1-q-05",
+          "setPosition": 5,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is the difference between the Virtual DOM and the real DOM?",
+          "answer": "The real DOM is the browser's live document tree, with nodes, layout, style, and event behavior. React elements are lightweight descriptions of the UI. React reconciles those descriptions and commits the necessary changes to the real DOM.",
+          "explanation": "Changing the real DOM can trigger style calculation, layout, and painting. React batches and coordinates DOM mutations, but it does not eliminate browser rendering costs. A React element is immutable and is not itself a DOM node.",
+          "codeExample": "const node = document.createElement('div'); // real DOM\nconst element = <div />; // React element",
+          "revisionNotes": "Real DOM is browser-managed; React elements describe intended UI.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-06",
+          "slug": "set-1-q-06",
+          "setPosition": 6,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What are functional components and class components?",
+          "answer": "Functional components are JavaScript functions that return React elements and use Hooks for state and lifecycle-related behavior. Class components extend React.Component and use methods such as render, componentDidMount, and componentDidUpdate. Modern React development generally favors function components.",
+          "explanation": "Class components remain supported and may exist in legacy code. Hooks cannot be called in class components. Error boundaries are still commonly implemented with class lifecycle methods, although ordinary UI logic is usually written with functions.",
+          "codeExample": "function Greeting() { return <p>Hello</p>; }\nclass GreetingOld extends React.Component { render() { return <p>Hello</p>; } }",
+          "revisionNotes": "Functions plus Hooks are the modern default; understand classes for maintenance.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-07",
+          "slug": "set-1-q-07",
+          "setPosition": 7,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What are props in React?",
+          "answer": "Props are read-only inputs passed from a parent component to a child. They let components be configured and reused with different data or callbacks. A child should not mutate its props; it should ask the parent to update data through a callback when needed.",
+          "explanation": "Props flow downward through the component tree. They can contain strings, numbers, objects, arrays, functions, or React elements. A new prop reference can cause a child to render again, depending on memoization and reconciliation.",
+          "codeExample": "function UserCard({ name }) { return <p>{name}</p>; }\n<UserCard name=\"Asha\" />",
+          "revisionNotes": "Props configure components; treat them as immutable; data flows down.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-08",
+          "slug": "set-1-q-08",
+          "setPosition": 8,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is state, and how is it different from props?",
+          "answer": "State is data a component owns and can update over time. Props are values supplied by a parent. Updating state schedules a render, while a child receives changed props when its parent renders with new values.",
+          "explanation": "State is private to the component that owns it unless lifted or shared through context or a state-management solution. State updates should be treated immutably. React state is a render snapshot, so updates do not change variables in the already-running event handler.",
+          "codeExample": "const [count, setCount] = useState(0);",
+          "revisionNotes": "Props come from parent; state is owned and updated by a component.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-09",
+          "slug": "set-1-q-09",
+          "setPosition": 9,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "What is the difference between controlled and uncontrolled components?",
+          "answer": "A controlled form element gets its current value from React state and updates that state through an event handler. An uncontrolled element stores its current value in the DOM, and code reads it when needed, often through a ref.",
+          "explanation": "Controlled inputs make validation, conditional UI, and form-wide state easier to coordinate. Uncontrolled inputs can be simpler for small forms or integrations with non-React code. Avoid switching an input between controlled and uncontrolled during its lifetime.",
+          "codeExample": "const [name, setName] = useState('');\n<input value={name} onChange={e => setName(e.target.value)} />",
+          "revisionNotes": "Controlled: React owns value. Uncontrolled: DOM owns value.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-10",
+          "slug": "set-1-q-10",
+          "setPosition": 10,
+          "difficulty": "easy",
+          "topic": "React fundamentals",
+          "question": "Why do we use the key prop when rendering lists?",
+          "answer": "A key gives each sibling element a stable identity across renders. React uses keys during reconciliation to match items when a list is inserted, removed, or reordered, helping preserve the correct component state and avoid unnecessary DOM changes.",
+          "explanation": "Use a stable unique identifier from the data, not an array index when items can move or be removed. Keys only need to be unique among siblings and are not passed to the component as a normal prop.",
+          "codeExample": "items.map(item => <li key={item.id}>{item.name}</li>)",
+          "revisionNotes": "Stable unique sibling identity; avoid indexes for reorderable lists.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-fundamentals"
+          ]
+        },
+        {
+          "id": "set-1-q-11",
+          "slug": "set-1-q-11",
+          "setPosition": 11,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is a React Hook?",
+          "answer": "A Hook is a function provided by React that lets function components use React features such as state, context, refs, effects, and transitions. Custom Hooks let developers reuse stateful logic across components.",
+          "explanation": "Hooks must be called at the top level of function components or custom Hooks, so React can associate Hook state with a consistent call order. Hooks do not make a component class-like; they compose behavior through functions.",
+          "codeExample": "const [open, setOpen] = useState(false);",
+          "revisionNotes": "Hooks expose React features to function components; follow the Rules of Hooks.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-12",
+          "slug": "set-1-q-12",
+          "setPosition": 12,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is useState, and how do you use it?",
+          "answer": "useState adds a state variable to a function component. It returns the current state value and a setter that schedules a render with the next value. When the next value depends on the previous value, use the functional updater form.",
+          "explanation": "React state is a snapshot for a particular render. Do not mutate objects or arrays in state; create a new value. React may batch updates and may skip rendering when the next state is identical by Object.is comparison.",
+          "codeExample": "const [count, setCount] = useState(0);\nsetCount(prev => prev + 1);",
+          "revisionNotes": "Use setter functions; use functional updates for previous-state calculations.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-13",
+          "slug": "set-1-q-13",
+          "setPosition": 13,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is useEffect, and when does it execute?",
+          "answer": "useEffect synchronizes a component with an external system, such as a network connection, subscription, timer, or browser API. React runs the effect after the component commits, and runs cleanup before rerunning the effect with changed dependencies and when the component is removed.",
+          "explanation": "Effects are not intended for every calculation or event response. Derived values should usually be calculated during render, and user-triggered work often belongs in event handlers. In development Strict Mode, React may perform an extra setup-cleanup cycle to reveal unsafe effects.",
+          "codeExample": "useEffect(() => {\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id);\n}, []);",
+          "revisionNotes": "Use effects to synchronize external systems; include reactive dependencies.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-14",
+          "slug": "set-1-q-14",
+          "setPosition": 14,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is the difference between useEffect with no dependency array, an empty dependency array, and a populated dependency array?",
+          "answer": "Without a dependency array, the effect runs after every commit. With an empty array, it runs after the initial mount in production and cleans up on unmount. With dependencies, it runs after mount and again when any dependency changes by Object.is comparison.",
+          "explanation": "The dependency list must include every reactive value used by the effect. It is not a scheduling preference list; it describes what the effect reads. Development Strict Mode can add an extra setup-cleanup cycle.",
+          "codeExample": "useEffect(run); // every commit\nuseEffect(run, []); // mount lifecycle\nuseEffect(run, [userId]); // when userId changes",
+          "revisionNotes": "No array: every commit; []: mount; [x]: mount and x changes.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-15",
+          "slug": "set-1-q-15",
+          "setPosition": 15,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is the purpose of the cleanup function in useEffect?",
+          "answer": "The cleanup function reverses or releases what the effect set up. It can unsubscribe from events, clear timers, disconnect observers, abort requests, or close connections. React calls it before the effect reruns and when the component unmounts.",
+          "explanation": "Cleanup prevents stale subscriptions, duplicate listeners, and work continuing after it is no longer needed. Setup and cleanup should form a symmetrical pair, so repeated setup-cleanup cycles remain safe.",
+          "codeExample": "useEffect(() => {\n  window.addEventListener('resize', onResize);\n  return () => window.removeEventListener('resize', onResize);\n}, []);",
+          "revisionNotes": "Clean up subscriptions, timers, observers, and external resources.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-16",
+          "slug": "set-1-q-16",
+          "setPosition": 16,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What are the Rules of Hooks?",
+          "answer": "Call Hooks only at the top level of a React function component or custom Hook. Do not call them inside loops, conditions, nested functions, or regular JavaScript functions. Call them in the same order on every render.",
+          "explanation": "React relies on call order to associate each Hook call with its stored state. The eslint-plugin-react-hooks package helps detect violations and missing effect dependencies.",
+          "codeExample": "function Panel({ enabled }) {\n  const [value, setValue] = useState(0);\n  if (!enabled) return null;\n  return <button onClick={() => setValue(value + 1)}>{value}</button>;\n}",
+          "revisionNotes": "Top-level only; function components or custom Hooks; consistent order.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-17",
+          "slug": "set-1-q-17",
+          "setPosition": 17,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is useRef, and when would you use it?",
+          "answer": "useRef returns a stable object whose current property can hold a mutable value between renders. Updating ref.current does not trigger a render. Common uses include accessing DOM nodes, storing timer IDs, and keeping values that do not directly affect the UI.",
+          "explanation": "A ref is useful for imperative interactions or values that should persist without rendering. If a value must appear in the UI, use state instead. Do not read or write refs during rendering except for initialization patterns allowed by React.",
+          "codeExample": "const inputRef = useRef(null);\n<input ref={inputRef} />;\ninputRef.current?.focus();",
+          "revisionNotes": "Stable mutable container; DOM access; changes do not cause renders.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-18",
+          "slug": "set-1-q-18",
+          "setPosition": 18,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is the difference between useRef and useState?",
+          "answer": "useState stores data that affects rendering; updating it schedules a render. useRef stores a mutable value that persists across renders but changing it does not schedule a render.",
+          "explanation": "Use state for visible UI values such as selected tabs or loading indicators. Use refs for DOM nodes, timeout IDs, or previous values needed by imperative logic. Updating ref.current does not notify React.",
+          "codeExample": "const [visible, setVisible] = useState(false);\nconst timerId = useRef(null);",
+          "revisionNotes": "State drives UI; refs persist non-visual mutable values.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-19",
+          "slug": "set-1-q-19",
+          "setPosition": 19,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is useContext, and why is it useful?",
+          "answer": "useContext reads the nearest matching Context provider value above a component. It is useful for sharing values such as theme, locale, or authenticated-user information without passing props through every intermediate component.",
+          "explanation": "When a provider value changes, components that consume that context update. Keep context values appropriately scoped and consider splitting unrelated contexts to avoid broad updates. Context is a dependency-sharing mechanism, not automatically a full state-management solution.",
+          "codeExample": "const ThemeContext = createContext('light');\nconst theme = useContext(ThemeContext);",
+          "revisionNotes": "Avoids repeated prop passing; consumers update when provider value changes.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-20",
+          "slug": "set-1-q-20",
+          "setPosition": 20,
+          "difficulty": "easy",
+          "topic": "React Hooks",
+          "question": "What is prop drilling, and how can you avoid it?",
+          "answer": "Prop drilling is passing data through several intermediate components that do not need the data, only so a deeply nested component can receive it. It can make component interfaces noisy and tightly couple the tree.",
+          "explanation": "Solutions include component composition, lifting state to a suitable common parent, Context for broadly shared dependencies, or a state-management library for complex shared state. Do not introduce global state for data used by only a small subtree.",
+          "codeExample": "<AuthContext.Provider value={user}><App /></AuthContext.Provider>",
+          "revisionNotes": "Consider composition first; Context or a store for genuinely shared data.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "react-hooks"
+          ]
+        },
+        {
+          "id": "set-1-q-21",
+          "slug": "set-1-q-21",
+          "setPosition": 21,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is the difference between var, let, and const?",
+          "answer": "var is function-scoped and can be redeclared; let and const are block-scoped. let can be reassigned, while const cannot be reassigned. All are hoisted, but let and const remain in the temporal dead zone until their declaration is evaluated.",
+          "explanation": "const prevents reassignment of the binding, not mutation of an object stored in it. Prefer const by default, let when reassignment is required, and avoid var in modern code.",
+          "codeExample": "const user = { name: 'Asha' };\nlet count = 0;\ncount += 1;",
+          "revisionNotes": "Prefer const; use let for reassignment; avoid var.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-22",
+          "slug": "set-1-q-22",
+          "setPosition": 22,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is the difference between == and ===?",
+          "answer": "The == operator compares values after applying type coercion in many cases. The === operator compares without coercing types, so both type and value must match. Strict equality is generally preferred because its behavior is more predictable.",
+          "explanation": "There are special cases such as NaN, which is not equal to itself, and +0 and -0, which are strictly equal. Object comparisons compare references, not object contents.",
+          "codeExample": "'5' == 5; // true\n'5' === 5; // false",
+          "revisionNotes": "Use === by default; understand coercion when using ==.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-23",
+          "slug": "set-1-q-23",
+          "setPosition": 23,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What are arrow functions, and how do they differ from regular functions?",
+          "answer": "Arrow functions provide concise function syntax and do not have their own this, arguments, super, or new.target. They capture this lexically from the surrounding scope and cannot be used as constructors.",
+          "explanation": "Regular functions get this based on how they are called and can be constructors when used with new. Arrow functions are common for callbacks and component definitions, but method definitions may need regular functions depending on this behavior.",
+          "codeExample": "const add = (a, b) => a + b;",
+          "revisionNotes": "Arrow functions capture lexical this and cannot be constructors.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-24",
+          "slug": "set-1-q-24",
+          "setPosition": 24,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What are closures, and how are they useful in React?",
+          "answer": "A closure is created when a function retains access to variables from the lexical scope in which it was created, even after that outer function has finished. In React, event handlers and effects close over values from the render in which they were created.",
+          "explanation": "Closures are useful for callbacks and encapsulating stateful logic. They can also cause stale-value bugs when a long-lived callback captures an old render's value. Use correct dependencies, functional state updates, or refs when appropriate.",
+          "codeExample": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}",
+          "revisionNotes": "Closures retain lexical variables; watch for stale values in long-lived callbacks.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-25",
+          "slug": "set-1-q-25",
+          "setPosition": 25,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is the difference between map(), filter(), and reduce()?",
+          "answer": "map transforms every array item into a new array of the same length. filter returns a new array containing items that pass a condition. reduce combines items into a single accumulated result, such as a number, object, or grouped structure.",
+          "explanation": "These methods do not mutate the original array by themselves, although callback code can still mutate referenced objects. In React, map is commonly used to render lists and filter to derive visible subsets.",
+          "codeExample": "const doubled = nums.map(n => n * 2);\nconst positives = nums.filter(n => n > 0);\nconst total = nums.reduce((sum, n) => sum + n, 0);",
+          "revisionNotes": "map transforms; filter selects; reduce accumulates.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-26",
+          "slug": "set-1-q-26",
+          "setPosition": 26,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What are promises, and how does async/await work?",
+          "answer": "A Promise represents the eventual success or failure of an asynchronous operation. async functions always return a Promise, and await pauses that async function until the awaited Promise settles, then returns its fulfillment value or throws its rejection reason.",
+          "explanation": "Use try/catch to handle errors around await. Promise.all runs independent promises concurrently and rejects if one rejects; Promise.allSettled waits for every result. await does not block the JavaScript thread.",
+          "codeExample": "async function loadUser() {\n  try { return await fetch('/api/user'); }\n  catch (error) { console.error(error); }\n}",
+          "revisionNotes": "Promise states: pending, fulfilled, rejected; await works inside async functions.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-27",
+          "slug": "set-1-q-27",
+          "setPosition": 27,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is the difference between null and undefined?",
+          "answer": "undefined commonly means a value has not been assigned or a property is absent. null is an intentional representation of no value. Both are falsy, but they are distinct values and have different types under typeof.",
+          "explanation": "A function with no return returns undefined. JSON.stringify omits object properties whose values are undefined, while null is serialized as null. Consistent conventions make APIs and state easier to reason about.",
+          "codeExample": "const profile = { middleName: null };\nlet result; // undefined",
+          "revisionNotes": "undefined often means missing; null often means intentionally empty.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-28",
+          "slug": "set-1-q-28",
+          "setPosition": 28,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is destructuring in JavaScript?",
+          "answer": "Destructuring is syntax for extracting values from arrays or properties from objects into variables. It supports defaults, renaming, nested patterns, and function parameter extraction.",
+          "explanation": "It improves readability when working with props, API responses, and configuration objects. A default applies when the value is undefined, not when it is null.",
+          "codeExample": "const { name, age = 0 } = user;\nconst [first, second] = items;",
+          "revisionNotes": "Extract object properties or array positions; defaults apply to undefined.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-29",
+          "slug": "set-1-q-29",
+          "setPosition": 29,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What are spread and rest operators?",
+          "answer": "The ... syntax is called spread when it expands an iterable or object into individual elements or properties. It is called rest when it collects remaining function arguments or destructured values into an array or object.",
+          "explanation": "Spread is commonly used to create shallow copies and update state immutably. It copies only one level; nested objects remain shared references unless copied separately.",
+          "codeExample": "const next = { ...user, active: true };\nfunction log(first, ...others) {}",
+          "revisionNotes": "Same syntax; spread expands, rest collects; copies are shallow.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react"
+          ]
+        },
+        {
+          "id": "set-1-q-30",
+          "slug": "set-1-q-30",
+          "setPosition": 30,
+          "difficulty": "easy",
+          "topic": "JavaScript for React",
+          "question": "What is the difference between shallow copying and deep copying an object?",
+          "answer": "A shallow copy creates a new outer object but keeps references to nested objects and arrays. A deep copy recursively duplicates nested values, so changes to the copied structure do not affect the original structure. Spread syntax and Object.assign create shallow copies.",
+          "explanation": "For simple data, structuredClone can create a deep copy of supported values in modern environments. JSON.parse(JSON.stringify(value)) is a limited workaround: it loses or changes values such as functions, undefined, symbols, dates, and special numeric values, and it fails on circular references. Choose a copy strategy based on the data shape.",
+          "codeExample": "const original = { user: { name: 'Asha' } };\nconst shallow = { ...original };\nshallow.user.name = 'Riya'; // also changes original.user.name\nconst deep = structuredClone(original);",
+          "revisionNotes": "Spread/Object.assign are shallow; nested references remain shared; structuredClone supports many common deep-copy cases.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "fundamentals",
+            "javascript-for-react",
+            "objects"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set-2",
+      "label": "Set 2",
+      "title": "React Hooks and Application Architecture",
+      "description": "Production React patterns, state, APIs, forms and testing.",
+      "rangeLabel": "Questions 1–30",
+      "categoryId": "hooks-architecture",
+      "questions": [
+        {
+          "id": "set-2-q-01",
+          "slug": "set-2-q-01",
+          "setPosition": 1,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "Explain useMemo and when you should use it.",
+          "answer": "useMemo caches the result of a calculation between renders while its dependencies remain unchanged. It is useful when a calculation is measurably expensive or when a stable object value helps a memoized child avoid unnecessary rendering.",
+          "explanation": "useMemo is a performance optimization, not a correctness guarantee. React may discard a cached value in some circumstances, so code must still work without the cache. Measure before adding it, and include every reactive value used by the calculation.",
+          "codeExample": "const filtered = useMemo(() => items.filter(matches), [items, matches]);",
+          "revisionNotes": "Caches a computed value; optimize measured work; dependencies must be complete.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-02",
+          "slug": "set-2-q-02",
+          "setPosition": 2,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "Explain useCallback with a practical example.",
+          "answer": "useCallback returns a cached function reference while its dependencies remain unchanged. It is useful when passing a callback to a memoized child or when a function is itself a dependency of another Hook.",
+          "explanation": "A new function is created during rendering conceptually, but React returns the cached function when dependencies match. useCallback does not make the function body execute less often; it stabilizes identity for consumers.",
+          "codeExample": "const onSave = useCallback(() => save(recordId), [recordId]);\n<MemoButton onClick={onSave} />",
+          "revisionNotes": "Caches function identity, not function results; useful with memoized consumers.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-03",
+          "slug": "set-2-q-03",
+          "setPosition": 3,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What is the difference between useMemo and useCallback?",
+          "answer": "useMemo caches the value returned by running a calculation. useCallback caches the function reference itself. Conceptually, useCallback(fn, deps) is similar to useMemo(() => fn, deps).",
+          "explanation": "Use useMemo for expensive derived values and useCallback for stable callbacks passed to memoized children or used in dependency arrays. Neither should be added automatically to every value or function.",
+          "codeExample": "const total = useMemo(() => sum(items), [items]);\nconst save = useCallback(() => submit(id), [id]);",
+          "revisionNotes": "useMemo: value. useCallback: function reference.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-04",
+          "slug": "set-2-q-04",
+          "setPosition": 4,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What are custom Hooks, and how would you create one?",
+          "answer": "A custom Hook is a JavaScript function whose name starts with use and that calls other Hooks to encapsulate reusable stateful logic. It lets multiple components share behavior without sharing component instances or UI.",
+          "explanation": "A custom Hook can manage subscriptions, form behavior, media queries, or data fetching. Each call has independent Hook state unless it connects to a shared external store or context. Keep its API focused and follow the Rules of Hooks.",
+          "codeExample": "function useWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth);\n  useEffect(() => { const fn = () => setWidth(window.innerWidth); window.addEventListener('resize', fn); return () => window.removeEventListener('resize', fn); }, []);\n  return width;\n}",
+          "revisionNotes": "Reusable logic, not shared state by default; name starts with use.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-05",
+          "slug": "set-2-q-05",
+          "setPosition": 5,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "Why shouldn't Hooks be called inside conditions or loops?",
+          "answer": "React associates Hook state with the order in which Hooks are called during rendering. If a condition or loop changes the number or order of Hook calls, React can associate stored state with the wrong Hook.",
+          "explanation": "Call every Hook unconditionally at the top level, then put conditional logic inside the Hook callback or below the Hook calls. Extract conditional behavior into a child component or custom Hook when necessary.",
+          "codeExample": "const [value, setValue] = useState(0);\nif (!enabled) return null;",
+          "revisionNotes": "Stable Hook call order is required across renders.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-06",
+          "slug": "set-2-q-06",
+          "setPosition": 6,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What causes a React component to re-render?",
+          "answer": "A component can render when its state changes, when its parent renders, when a consumed context value changes, or when an external store subscription reports a change. A render does not necessarily mean the DOM changes.",
+          "explanation": "React may render components and then determine that the resulting output is unchanged. React.memo can skip some parent-driven renders when props are equal, but it does not block updates from the component's own state or consumed context.",
+          "codeExample": "const [count, setCount] = useState(0); // setter schedules render",
+          "revisionNotes": "State, parent render, context, and subscribed external-store updates.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-07",
+          "slug": "set-2-q-07",
+          "setPosition": 7,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What is React's reconciliation process?",
+          "answer": "Reconciliation is React's process of comparing the newly rendered element tree with the previous one to determine what should be updated, inserted, or removed. React uses element type, position, and keys to match component instances and preserve or reset state.",
+          "explanation": "The reconciliation algorithm uses heuristics rather than a general minimum-edit algorithm. Stable keys help React track list items. Changing a component's type or key can cause the previous subtree to be discarded and state to reset.",
+          "codeExample": "items.map(item => <Row key={item.id} item={item} />)",
+          "revisionNotes": "Tree matching; type and key affect identity; commit applies host changes.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-08",
+          "slug": "set-2-q-08",
+          "setPosition": 8,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What is the difference between React.memo and useMemo?",
+          "answer": "React.memo is a higher-order component that can skip rendering a component when its props compare equal. useMemo caches a calculated value inside a component between renders.",
+          "explanation": "React.memo primarily optimizes component rendering caused by unchanged props. useMemo optimizes a calculation or stabilizes a value. Both are performance tools and should be justified by profiling.",
+          "codeExample": "const MemoRow = React.memo(Row);\nconst options = useMemo(() => ({ mode }), [mode]);",
+          "revisionNotes": "React.memo: component. useMemo: value.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-09",
+          "slug": "set-2-q-09",
+          "setPosition": 9,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "How does React batch state updates?",
+          "answer": "Batching means React groups multiple state updates into fewer renders. Modern React batches updates in more situations, including updates from promises and timers when using a modern createRoot root.",
+          "explanation": "When the next state depends on the previous state, use functional updates so each update is calculated from the latest queued state. Do not assume a setter changes the state variable immediately in the current render.",
+          "codeExample": "setCount(c => c + 1);\nsetCount(c => c + 1);",
+          "revisionNotes": "Batching reduces renders; functional updaters correctly compose queued changes.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-10",
+          "slug": "set-2-q-10",
+          "setPosition": 10,
+          "difficulty": "medium",
+          "topic": "Hooks and rendering",
+          "question": "What are stale closures in React, and how can you fix them?",
+          "answer": "A stale closure occurs when a callback or effect uses values captured from an earlier render after those values have changed. This often happens with timers, subscriptions, or effects that omit dependencies.",
+          "explanation": "Include reactive values in dependency arrays, use functional state updates when only the previous state is needed, or store the latest value in a ref for imperative callbacks. Do not silence dependency warnings without understanding the data flow.",
+          "codeExample": "useEffect(() => {\n  const id = setInterval(() => setCount(c => c + 1), 1000);\n  return () => clearInterval(id);\n}, []);",
+          "revisionNotes": "Complete dependencies; functional updates; refs for latest imperative values.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-and-rendering",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-11",
+          "slug": "set-2-q-11",
+          "setPosition": 11,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is the Context API, and when should you use it?",
+          "answer": "Context lets a component provide a value to any descendant without passing it through every intermediate component. It is suitable for values shared by a subtree, such as theme, locale, or current-user information.",
+          "explanation": "Context is not a replacement for every state-management need. A changing provider value can re-render all consumers of that context. Split contexts by update frequency or responsibility, and memoize provider values when profiling shows avoidable updates.",
+          "codeExample": "const UserContext = createContext(null);\n<UserContext.Provider value={user}><App /></UserContext.Provider>",
+          "revisionNotes": "Use for subtree-wide dependencies; watch provider value changes.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-12",
+          "slug": "set-2-q-12",
+          "setPosition": 12,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is Redux, and why might an application need it?",
+          "answer": "Redux is a predictable state container that centralizes application state in a store and updates it through dispatched actions and reducers. It can help large applications coordinate shared state, complex transitions, debugging, and data flows across distant components.",
+          "explanation": "Redux is useful when many parts of an application depend on the same state or when state transitions need to be explicit and traceable. It is not necessary for every app; local state and Context may be enough for simpler cases.",
+          "codeExample": "const action = { type: 'cart/itemAdded', payload: item };\ndispatch(action);",
+          "revisionNotes": "Centralized state; explicit actions; predictable reducers; use when complexity warrants it.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-13",
+          "slug": "set-2-q-13",
+          "setPosition": 13,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "Explain the Redux data flow.",
+          "answer": "A component dispatches an action describing an event. Middleware can process the action, then the reducer receives the current state and action and returns the next state. The store publishes the update, and subscribed UI selects the relevant data and re-renders.",
+          "explanation": "The flow is unidirectional: UI → dispatch → middleware/reducer → store update → subscribed UI. Reducers should be pure and must not perform side effects. Async work is commonly handled by middleware or RTK async tools.",
+          "codeExample": "dispatch({ type: 'todos/toggled', payload: id });",
+          "revisionNotes": "Unidirectional flow; reducers are pure; selectors read store state.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-14",
+          "slug": "set-2-q-14",
+          "setPosition": 14,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is Redux Toolkit, and how does it simplify Redux?",
+          "answer": "Redux Toolkit is the recommended way to write Redux. It provides configureStore, createSlice, createAsyncThunk, and other utilities that reduce boilerplate and establish sensible defaults.",
+          "explanation": "createSlice generates action creators and reducers. It uses Immer so reducer code can use mutation-like syntax while producing immutable updates. configureStore sets up useful middleware and DevTools integration.",
+          "codeExample": "const slice = createSlice({ name: 'counter', initialState: 0, reducers: { increment: state => state + 1 } });",
+          "revisionNotes": "Recommended Redux approach; slices; Immer; sensible store defaults.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-15",
+          "slug": "set-2-q-15",
+          "setPosition": 15,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is the difference between Redux and Context API?",
+          "answer": "Context transports a value through a component tree; Redux is a state-management architecture with a store, actions, reducers, selectors, and middleware. Context can distribute state, but it does not itself define a complete update or side-effect model.",
+          "explanation": "For a small shared value, Context may be simpler. Redux Toolkit is useful when many features share complex state, transitions need traceability, or middleware and selector patterns provide value. They can also be used together.",
+          "codeExample": "const value = useContext(ThemeContext);\nconst cart = useSelector(state => state.cart);",
+          "revisionNotes": "Context distributes values; Redux provides structured state management.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-16",
+          "slug": "set-2-q-16",
+          "setPosition": 16,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is the difference between local state, global state, and server state?",
+          "answer": "Local state belongs to one component or a small subtree. Global state is client-owned data shared across distant parts of the application. Server state is data owned by a backend and cached on the client, with concerns such as freshness, loading, retries, and invalidation.",
+          "explanation": "Examples: open dropdown state is local; a cross-page UI preference may be global; customer profile data fetched from an API is server state. Use a server-state library when caching and synchronization become complex.",
+          "codeExample": "const [open, setOpen] = useState(false); // local\nconst user = useSelector(selectUser); // global\nconst query = useQuery({ queryKey: ['user'], queryFn: fetchUser }); // server",
+          "revisionNotes": "Choose tools based on ownership and lifecycle of the data.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-17",
+          "slug": "set-2-q-17",
+          "setPosition": 17,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "What is the purpose of useReducer?",
+          "answer": "useReducer manages state through a reducer function that receives the current state and an action and returns the next state. It is useful when state transitions are related, complex, or easier to describe as named actions.",
+          "explanation": "It can keep update logic separate from rendering and makes transitions easier to test. useReducer does not automatically make state global; combine it with Context if a subtree needs access to the reducer state and dispatch.",
+          "codeExample": "function reducer(state, action) { switch (action.type) { case 'reset': return initialState; default: return state; } }\nconst [state, dispatch] = useReducer(reducer, initialState);",
+          "revisionNotes": "Action-driven transitions; useful for complex local state.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-18",
+          "slug": "set-2-q-18",
+          "setPosition": 18,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "How do you share data between sibling components?",
+          "answer": "Move the shared state to their closest common parent and pass the data and update callbacks down as props. This is called lifting state up.",
+          "explanation": "If the siblings are far apart or many components need the same data, Context or a global store may be more maintainable. Keep state as close as practical to the components that use it.",
+          "codeExample": "function Parent() { const [value, setValue] = useState(''); return <><A value={value} /><B onChange={setValue} /></>; }",
+          "revisionNotes": "Lift state to common parent; use Context/store when tree depth or sharing warrants it.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-19",
+          "slug": "set-2-q-19",
+          "setPosition": 19,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "How would you structure a large React project?",
+          "answer": "I would organize the code around business features or domains, with each feature owning its components, hooks, API functions, types, and tests. Shared UI primitives and cross-cutting utilities would live in clearly defined shared folders.",
+          "explanation": "A feature-based structure reduces unrelated cross-feature coupling. Keep routing and app-level providers in an app layer, isolate API clients, define consistent naming and import boundaries, and avoid creating a shared folder that becomes a dumping ground.",
+          "codeExample": "src/\n  app/\n  features/\n    users/\n      components/\n      hooks/\n      api/\n      tests/\n  shared/\n    ui/\n    lib/",
+          "revisionNotes": "Feature-oriented organization; clear boundaries; shared code only when genuinely shared.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-20",
+          "slug": "set-2-q-20",
+          "setPosition": 20,
+          "difficulty": "medium",
+          "topic": "State management and architecture",
+          "question": "How do you manage environment variables across development, staging, and production?",
+          "answer": "Define environment-specific configuration in the deployment platform or environment files, validate required variables at startup, and keep secrets on the server. Build-time client variables must be treated as public if bundled into browser code.",
+          "explanation": "In tools such as Vite, only variables with the configured public prefix are exposed to the client. In Next.js, NEXT_PUBLIC variables are bundled for browser use. Never place API secrets, private keys, or database credentials in client-exposed variables.",
+          "codeExample": "const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;",
+          "revisionNotes": "Separate environments; validate configuration; never expose secrets in browser bundles.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "hooks-architecture",
+            "state-management-and-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-21",
+          "slug": "set-2-q-21",
+          "setPosition": 21,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you fetch data from an API in React?",
+          "answer": "A simple approach is to start the request in an effect when it synchronizes with a component's selected resource, then store loading, data, and error state. For production applications, a server-state library often handles caching, retries, deduplication, and invalidation more reliably.",
+          "explanation": "Handle non-2xx HTTP responses explicitly because fetch only rejects for network-level failures. Also handle unmounting or changing parameters so outdated requests do not update the current view.",
+          "codeExample": "useEffect(() => { let active = true; fetch('/api/users').then(r => { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(data => { if (active) setUsers(data); }).catch(setError); return () => { active = false; }; }, []);",
+          "revisionNotes": "Check response.ok; model loading/data/error; handle cancellation or stale results.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-22",
+          "slug": "set-2-q-22",
+          "setPosition": 22,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you handle loading, success, empty, and error states?",
+          "answer": "Model the request lifecycle explicitly and render a distinct UI for loading, error, successful data, and a successful response with no results. Avoid treating an empty array as an error or showing stale data as if it were current.",
+          "explanation": "A discriminated status such as idle/loading/success/error can make impossible combinations harder to represent. Provide retry actions for recoverable errors and accessible status announcements for asynchronous changes.",
+          "codeExample": "if (status === 'loading') return <Spinner />;\nif (status === 'error') return <ErrorState />;\nif (!items.length) return <EmptyState />;",
+          "revisionNotes": "Represent each state explicitly; distinguish empty success from failure.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-23",
+          "slug": "set-2-q-23",
+          "setPosition": 23,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you prevent race conditions when multiple API requests are triggered?",
+          "answer": "Use AbortController to cancel the previous request when a new query begins, or track a request identifier and only apply the response that belongs to the latest request. This prevents a slower older response from overwriting newer data.",
+          "explanation": "Cancellation saves work when supported, while request identity is a useful correctness guard. Server-state libraries often provide query-key-based caching and request coordination.",
+          "codeExample": "useEffect(() => { const controller = new AbortController(); fetch(`/api/search?q=${query}`, { signal: controller.signal }).then(r => r.json()).then(setResults).catch(e => { if (e.name !== 'AbortError') setError(e); }); return () => controller.abort(); }, [query]);",
+          "revisionNotes": "Cancel obsolete work or ignore responses that are no longer current.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-24",
+          "slug": "set-2-q-24",
+          "setPosition": 24,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you cancel an API request when a component unmounts?",
+          "answer": "Create an AbortController for the request and pass its signal to fetch. In the effect cleanup, call controller.abort(). Handle AbortError separately so normal cancellation is not shown as a user-facing failure.",
+          "explanation": "Axios also supports AbortController signals in current versions. Cancellation is especially important for search, route changes, and requests whose results are no longer needed.",
+          "codeExample": "useEffect(() => { const controller = new AbortController(); fetch(url, { signal: controller.signal }); return () => controller.abort(); }, [url]);",
+          "revisionNotes": "Abort in cleanup; treat intentional cancellation separately from errors.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-25",
+          "slug": "set-2-q-25",
+          "setPosition": 25,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "What is the difference between fetch and Axios?",
+          "answer": "fetch is a browser API built into modern environments and returns a Response that must be checked and parsed. Axios is a third-party HTTP client that offers conveniences such as automatic JSON transformation, interceptors, request/response configuration, and consistent error handling.",
+          "explanation": "fetch does not reject just because the server returns 404 or 500; check response.ok. Axios rejects non-2xx responses by default. Both support cancellation through AbortController signals in modern usage.",
+          "codeExample": "const response = await fetch('/api');\nif (!response.ok) throw new Error('HTTP error');\nconst data = await response.json();",
+          "revisionNotes": "fetch is native; Axios adds client conveniences; both need error handling.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-26",
+          "slug": "set-2-q-26",
+          "setPosition": 26,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you implement pagination and search with API integration?",
+          "answer": "Keep the search term, page or cursor, and page size in state or URL parameters. Debounce text input, request the corresponding page, and reset pagination when the search term changes. Render loading and empty states and preserve a consistent result order.",
+          "explanation": "Offset pagination uses page and limit but can become expensive or inconsistent for frequently changing datasets. Cursor pagination uses a server-provided continuation token and is often better for large or changing datasets. The backend should perform filtering and pagination for large collections.",
+          "codeExample": "const params = new URLSearchParams({ q: debouncedQuery, page: String(page), limit: '20' });\nfetch(`/api/items?${params}`);",
+          "revisionNotes": "Debounce search; reset page on query change; use cursor pagination when appropriate.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-27",
+          "slug": "set-2-q-27",
+          "setPosition": 27,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you validate forms in React?",
+          "answer": "Validate required fields, formats, ranges, and cross-field rules either as the user types, on blur, or on submit. Show field-level messages, associate them with inputs, and validate again on the server because client validation can be bypassed.",
+          "explanation": "For complex forms, libraries such as React Hook Form or Formik can manage values, touched state, and errors. A schema library such as Zod can centralize validation rules. Choose validation timing that gives feedback without interrupting typing.",
+          "codeExample": "if (!email.includes('@')) setError('Enter a valid email');",
+          "revisionNotes": "Accessible field errors; schema validation for complexity; server validation remains mandatory.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-28",
+          "slug": "set-2-q-28",
+          "setPosition": 28,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How does React Router work, and how do you implement protected routes?",
+          "answer": "React Router maps the current URL to route elements and provides navigation, nested routes, route parameters, and data APIs depending on the version and setup. A protected route checks authentication state and renders the requested page or redirects to login.",
+          "explanation": "A client-side route guard improves user experience but is not a security boundary. The backend must authorize every protected API operation. Preserve the intended destination so the user can return after login.",
+          "codeExample": "function RequireAuth({ user, children }) { return user ? children : <Navigate to=\"/login\" replace />; }",
+          "revisionNotes": "Route guards are UI logic; enforce authorization on the server too.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-29",
+          "slug": "set-2-q-29",
+          "setPosition": 29,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you implement lazy loading and code splitting?",
+          "answer": "Use dynamic import with React.lazy to load a component only when it is needed, and wrap it in Suspense with a fallback. Route-level splitting is a common way to reduce the initial JavaScript payload.",
+          "explanation": "Bundlers create separate chunks for dynamic imports. Add error handling for failed chunk loads and avoid splitting every tiny component, which can create excessive network requests or loading overhead.",
+          "codeExample": "const Settings = React.lazy(() => import('./Settings'));\n<Suspense fallback={<Spinner />}><Settings /></Suspense>",
+          "revisionNotes": "Dynamic import creates chunks; Suspense shows fallback while loading.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        },
+        {
+          "id": "set-2-q-30",
+          "slug": "set-2-q-30",
+          "setPosition": 30,
+          "difficulty": "medium",
+          "topic": "API integration, forms and routing",
+          "question": "How do you write unit and integration tests for React components?",
+          "answer": "Unit tests verify small isolated logic such as reducers or utility functions. Component integration tests render components and exercise user-visible behavior, such as typing, submitting, navigation, and handling API responses.",
+          "explanation": "Use tools such as Jest or Vitest with React Testing Library. Prefer queries based on accessible roles and labels, mock network boundaries rather than implementation details, and test observable behavior instead of internal state or Hook calls.",
+          "codeExample": "render(<LoginForm />);\nawait user.type(screen.getByLabelText(/email/i), 'a@b.com');\nawait user.click(screen.getByRole('button', { name: /sign in/i }));",
+          "revisionNotes": "Test behavior users observe; use accessible queries; mock external boundaries.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "api-integration-forms-and-routing",
+            "hooks-architecture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set-3",
+      "label": "Set 3",
+      "title": "Advanced React and Real-world Scenarios",
+      "description": "Rendering internals, performance, debugging and system design.",
+      "rangeLabel": "Questions 1–30",
+      "categoryId": "advanced",
+      "questions": [
+        {
+          "id": "set-3-q-01",
+          "slug": "set-3-q-01",
+          "setPosition": 1,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "Explain the difference between render phase and commit phase.",
+          "answer": "During the render phase, React calls components to calculate the next UI tree and performs reconciliation. During the commit phase, React applies the required host changes and runs commit-related work such as layout effects and ref updates.",
+          "explanation": "Rendering should be pure because React may start, pause, retry, or abandon render work. Do not perform side effects during render. DOM mutations happen during commit; passive effects run after the browser has had an opportunity to paint in typical cases.",
+          "codeExample": "function Panel() { const value = calculateView(); return <div>{value}</div>; }",
+          "revisionNotes": "Render calculates; commit applies; keep render pure.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-02",
+          "slug": "set-3-q-02",
+          "setPosition": 2,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What is concurrent rendering in React, and what does it change?",
+          "answer": "Concurrent rendering is React's ability to prepare rendering work in a way that can be interrupted, prioritized, and resumed or abandoned. It helps keep urgent interactions responsive while less urgent UI updates are processed.",
+          "explanation": "It does not mean React renders components in parallel on multiple JavaScript threads. Components must be pure because React may render more than once. Features such as transitions let developers mark updates as non-urgent.",
+          "codeExample": "startTransition(() => setFilter(nextFilter));",
+          "revisionNotes": "Interruptible and prioritized work; not multithreaded component execution.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-03",
+          "slug": "set-3-q-03",
+          "setPosition": 3,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What are useTransition and useDeferredValue?",
+          "answer": "useTransition marks state updates as non-urgent and provides an isPending flag. useDeferredValue lets a value used by part of the UI lag behind a rapidly changing value so expensive rendering can be deferred.",
+          "explanation": "Use transitions for updates such as switching a large result view after an input event. useDeferredValue is useful when a value changes frequently and an expensive child can display a previous value briefly. Neither automatically debounces network requests.",
+          "codeExample": "const [isPending, startTransition] = useTransition();\nstartTransition(() => setTab(nextTab));",
+          "revisionNotes": "Transition: mark an update non-urgent. Deferred value: defer a value for rendering.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-04",
+          "slug": "set-3-q-04",
+          "setPosition": 4,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What is Suspense, and how is it used with lazy-loaded components?",
+          "answer": "Suspense displays a fallback while a child is not yet ready, such as a component loaded through React.lazy. It defines a boundary for loading UI and can coordinate supported Suspense-enabled data sources.",
+          "explanation": "A Suspense boundary does not automatically detect arbitrary data fetching inside useEffect. Place boundaries around meaningful parts of the interface and consider nested boundaries for progressive loading.",
+          "codeExample": "const Reports = lazy(() => import('./Reports'));\n<Suspense fallback={<p>Loading reports…</p>}><Reports /></Suspense>",
+          "revisionNotes": "Fallback boundary for supported suspended work; lazy is a common use.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-05",
+          "slug": "set-3-q-05",
+          "setPosition": 5,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What are Error Boundaries, and what errors do they not catch?",
+          "answer": "Error Boundaries are components that catch errors thrown while rendering descendant components and show fallback UI instead of letting the entire affected tree crash. They are commonly implemented using class lifecycle methods such as getDerivedStateFromError and componentDidCatch.",
+          "explanation": "They do not generally catch errors in event handlers, asynchronous callbacks, server-side rendering, or errors thrown by the boundary itself. Handle those with try/catch, rejected-promise handling, framework mechanisms, and appropriate logging.",
+          "codeExample": "class Boundary extends React.Component { state = { hasError: false }; static getDerivedStateFromError() { return { hasError: true }; } render() { return this.state.hasError ? <p>Failed</p> : this.props.children; } }",
+          "revisionNotes": "Catch descendant render/lifecycle errors; not ordinary event or async errors.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-06",
+          "slug": "set-3-q-06",
+          "setPosition": 6,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "Why can useEffect execute twice during development?",
+          "answer": "When Strict Mode is enabled in development, React performs an extra setup-cleanup cycle for effects to help reveal missing cleanup and unsafe side effects. This is a development check, not the normal production mount behavior.",
+          "explanation": "Effects should be resilient to setup, cleanup, and setup again. Do not suppress the behavior with a run-once ref as a default fix; instead make subscriptions, timers, and connections correctly reversible.",
+          "codeExample": "useEffect(() => { const connection = connect(); return () => connection.disconnect(); }, []);",
+          "revisionNotes": "Strict Mode stress-tests effect cleanup in development.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-07",
+          "slug": "set-3-q-07",
+          "setPosition": 7,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What is the difference between useEffect and useLayoutEffect?",
+          "answer": "useEffect runs after the browser has generally had a chance to paint. useLayoutEffect runs synchronously after DOM mutations but before the browser paints, allowing layout measurement and immediate corrections without a visible flicker.",
+          "explanation": "Prefer useEffect for most synchronization tasks. useLayoutEffect can block painting, so reserve it for cases such as measuring an element and positioning it before the user sees the frame. It has limitations during server rendering because there is no browser layout there.",
+          "codeExample": "useLayoutEffect(() => { const height = ref.current.getBoundingClientRect().height; setHeight(height); }, []);",
+          "revisionNotes": "Layout effect runs before paint; use sparingly for layout measurement.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-08",
+          "slug": "set-3-q-08",
+          "setPosition": 8,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "How does React determine whether component state should be preserved or reset?",
+          "answer": "React associates state with a component's position in the rendered tree, including its element type and key. If the same component type remains at the same identity, state is generally preserved. Changing its key or replacing its type resets that subtree's state.",
+          "explanation": "Keys can intentionally reset a form or editor when switching between entities. Position also matters: moving a component to a different tree position can change its identity even if its source code is unchanged.",
+          "codeExample": "<Editor key={documentId} documentId={documentId} />",
+          "revisionNotes": "Identity depends on tree position, type, and key.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-09",
+          "slug": "set-3-q-09",
+          "setPosition": 9,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What are portals, and when would you use them?",
+          "answer": "A portal renders children into a DOM node outside the parent component's DOM hierarchy while keeping them in the same React tree. It is useful for dialogs, tooltips, popovers, and overlays that must escape clipping or stacking contexts.",
+          "explanation": "Events from portal children propagate according to the React tree, not simply the DOM tree. The portal target must exist, and focus management and accessibility still need to be handled for dialogs and overlays.",
+          "codeExample": "createPortal(<Modal />, document.getElementById('modal-root'));",
+          "revisionNotes": "Different DOM placement, same React ownership and event tree.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-10",
+          "slug": "set-3-q-10",
+          "setPosition": 10,
+          "difficulty": "hard",
+          "topic": "Advanced React behavior",
+          "question": "What are hydration and server-side rendering (SSR)?",
+          "answer": "Server-side rendering produces HTML for a React UI on the server. Hydration is the process where React attaches client behavior to the server-rendered HTML and makes it interactive.",
+          "explanation": "The initial client render must match the server output to avoid hydration mismatches. Common causes include using browser-only APIs during render, locale/time differences, random values, and data changing between server render and hydration. Frameworks such as Next.js coordinate these steps.",
+          "codeExample": "// Server renders HTML; client hydrates it\nhydrateRoot(document.getElementById('root'), <App />);",
+          "revisionNotes": "SSR creates initial HTML; hydration attaches React behavior.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "advanced-react-behavior"
+          ]
+        },
+        {
+          "id": "set-3-q-11",
+          "slug": "set-3-q-11",
+          "setPosition": 11,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How would you investigate and fix unnecessary re-renders in a large application?",
+          "answer": "First reproduce the slowdown and profile it with React DevTools Profiler and browser performance tools. Identify which components render, why they render, and whether rendering or browser layout/paint is the actual bottleneck.",
+          "explanation": "Then reduce unnecessary state scope, split contexts, stabilize props where beneficial, memoize expensive children, virtualize large lists, and avoid expensive calculations during render. Verify improvements with before-and-after measurements rather than adding memoization everywhere.",
+          "codeExample": "const MemoRow = React.memo(Row);",
+          "revisionNotes": "Profile first; identify cause; optimize and measure again.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-12",
+          "slug": "set-3-q-12",
+          "setPosition": 12,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "When can useMemo and useCallback make performance worse rather than better?",
+          "answer": "They add dependency comparisons, retained references, memory overhead, and code complexity. For cheap calculations or components that are not memoized, the cost of memoization may exceed the work it avoids.",
+          "explanation": "They can also create stale bugs when dependencies are incomplete and make code harder to maintain. Use them when profiling shows a meaningful calculation or identity-related optimization, not as a blanket rule.",
+          "codeExample": "const label = `${firstName} ${lastName}`; // no memo needed",
+          "revisionNotes": "Memoization has overhead; use it only when it solves a measured problem.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-13",
+          "slug": "set-3-q-13",
+          "setPosition": 13,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How would you optimize a list containing thousands of items?",
+          "answer": "Use list virtualization so only visible rows and a small overscan range are mounted. Also paginate or incrementally load data, keep row components lightweight, use stable keys, and avoid recreating expensive props unnecessarily.",
+          "explanation": "Virtualization reduces DOM node count, layout work, and React rendering for off-screen items. For variable-height rows, use a library that supports measurement. Consider accessibility, keyboard navigation, and scroll restoration.",
+          "codeExample": "// Example library concept:\n<FixedSizeList height={500} itemCount={items.length} itemSize={48}>{Row}</FixedSizeList>",
+          "revisionNotes": "Virtualize; paginate; stable keys; profile row rendering.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-14",
+          "slug": "set-3-q-14",
+          "setPosition": 14,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "What is list virtualization, and which problems does it solve?",
+          "answer": "List virtualization, also called windowing, renders only the items visible in or near the viewport rather than mounting every item. As the user scrolls, the rendered window is updated.",
+          "explanation": "It reduces DOM size, memory use, reconciliation work, and browser layout/paint costs for very long lists. It introduces complexity around item measurement, focus, accessibility, and scroll positioning.",
+          "codeExample": "<VirtualList items={items} rowHeight={48} />",
+          "revisionNotes": "Render a moving window of rows rather than the entire dataset.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-15",
+          "slug": "set-3-q-15",
+          "setPosition": 15,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How do you identify and fix memory leaks in a React application?",
+          "answer": "Look for steadily growing memory, detached DOM nodes, repeated listeners, subscriptions, timers, observers, and retained closures. Use browser heap snapshots and allocation timelines to compare memory before and after repeated navigation or interactions.",
+          "explanation": "Clean up effects, abort obsolete requests, disconnect observers, remove listeners, and release references when no longer needed. A state update after unmount is not by itself proof of a memory leak; find the retained resource or object path.",
+          "codeExample": "useEffect(() => { const id = setInterval(work, 1000); return () => clearInterval(id); }, []);",
+          "revisionNotes": "Use heap snapshots; clean up external resources; verify retained references.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-16",
+          "slug": "set-3-q-16",
+          "setPosition": 16,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How would you reduce a large JavaScript bundle size?",
+          "answer": "Inspect bundle analyzer output to identify large dependencies and duplicated code. Apply route-level code splitting, dynamic imports, tree-shaking-friendly imports, dependency replacement where justified, and remove unused packages or polyfills.",
+          "explanation": "Also avoid importing entire utility libraries for one function, defer non-critical features, and serve compressed assets. Measure initial and route-specific chunk sizes, and ensure splitting does not create excessive request overhead.",
+          "codeExample": "const Chart = lazy(() => import('./Chart'));",
+          "revisionNotes": "Analyze first; split routes; remove unused/duplicated code; defer non-critical features.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-17",
+          "slug": "set-3-q-17",
+          "setPosition": 17,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How would you optimize Core Web Vitals in a React application?",
+          "answer": "Focus on LCP, INP, and CLS. Improve LCP by optimizing the main content image, server response, and critical resources. Improve INP by reducing long main-thread tasks and expensive event updates. Improve CLS by reserving space for images, ads, and asynchronously loaded content.",
+          "explanation": "Measure real-user data and lab diagnostics separately. Use responsive images, efficient fonts, code splitting, server rendering or streaming where appropriate, and avoid layout shifts. Optimize the largest user-visible bottleneck first.",
+          "codeExample": "<img src=\"hero.webp\" width=\"1200\" height=\"700\" alt=\"\" />",
+          "revisionNotes": "LCP: loading; INP: responsiveness; CLS: visual stability.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-18",
+          "slug": "set-3-q-18",
+          "setPosition": 18,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How do you prevent duplicate API requests and redundant data fetching?",
+          "answer": "Centralize server-state access through a query/cache layer, use stable query keys, deduplicate in-flight requests, and avoid independently fetching the same resource in many components. Also inspect effects for unstable dependencies that retrigger requests.",
+          "explanation": "Libraries such as TanStack Query or RTK Query provide caching, request deduplication, stale-time policies, and invalidation. HTTP caching and backend caching can further reduce work. Be careful not to cache user-specific data across sessions incorrectly.",
+          "codeExample": "useQuery({ queryKey: ['users', page], queryFn: () => getUsers(page) });",
+          "revisionNotes": "Shared query cache; stable keys; deduplicate; set freshness policies.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-19",
+          "slug": "set-3-q-19",
+          "setPosition": 19,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How would you implement caching and cache invalidation for server data?",
+          "answer": "Use a cache keyed by resource identity and relevant parameters. Define how long data is considered fresh, when it should be revalidated, and which mutations invalidate or update related cache entries.",
+          "explanation": "A query library can handle stale times, background refetching, optimistic updates, and tag or key invalidation. Invalidate only affected resources after mutations, and account for authorization, tenant, and user identity in cache keys where relevant.",
+          "codeExample": "queryClient.invalidateQueries({ queryKey: ['users'] });",
+          "revisionNotes": "Define cache keys, freshness, mutation updates, and invalidation rules.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-20",
+          "slug": "set-3-q-20",
+          "setPosition": 20,
+          "difficulty": "hard",
+          "topic": "Performance and optimization",
+          "question": "How do you optimize a component that receives frequently changing props?",
+          "answer": "Determine which props change and whether the child is actually expensive. Split the component so stable portions can be memoized, avoid unnecessary object or callback recreation when it matters, and move rapidly changing state closer to the elements that need it.",
+          "explanation": "React.memo can help when most props remain stable, but a frequently changing prop will still cause the memoized component to render. Sometimes the best optimization is reducing the component's work or separating static and dynamic regions.",
+          "codeExample": "const StaticPanel = React.memo(function StaticPanel({ title }) { return <h2>{title}</h2>; });",
+          "revisionNotes": "Profile; isolate stable UI; memoize only where prop stability provides value.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "performance-and-optimization"
+          ]
+        },
+        {
+          "id": "set-3-q-21",
+          "slug": "set-3-q-21",
+          "setPosition": 21,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "A component keeps calling an API in an infinite loop. How would you debug it?",
+          "answer": "Inspect the effect dependency array and identify values that change on every render, such as freshly created objects or functions. Check whether the effect updates state that changes one of its own dependencies, creating a render-request-render cycle.",
+          "explanation": "Move non-reactive values outside the component, create objects inside the effect, use useCallback/useMemo only when stable identity is required, and ensure state updates are conditional. Use the React DevTools Profiler and network panel to confirm the loop stops.",
+          "codeExample": "useEffect(() => { fetchData(); }, [userId]); // depend on stable primitive",
+          "revisionNotes": "Check dependencies, state feedback loops, and unstable references.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-22",
+          "slug": "set-3-q-22",
+          "setPosition": 22,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "A search field sends an API request on every keystroke. How would you optimize it?",
+          "answer": "Debounce the input so the request starts only after the user pauses typing for a short interval. Also cancel or ignore the previous request when a newer search begins, and optionally require a minimum query length.",
+          "explanation": "Keep the input responsive by updating local input state immediately, while a debounced value drives the request. For large datasets, perform search on the server and cache results by query.",
+          "codeExample": "useEffect(() => { const id = setTimeout(() => setDebounced(query), 300); return () => clearTimeout(id); }, [query]);",
+          "revisionNotes": "Debounce requests; cancel stale work; keep input updates immediate.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-23",
+          "slug": "set-3-q-23",
+          "setPosition": 23,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "Two API responses arrive out of order. How do you ensure the latest result is displayed?",
+          "answer": "Associate each request with an incrementing ID or use an AbortController. When a response arrives, update state only if it belongs to the most recent request. This prevents a slower earlier response from overwriting newer results.",
+          "explanation": "Cancellation reduces wasted work, while checking request identity is a strong correctness guard. Query libraries can manage much of this when requests are keyed by their parameters.",
+          "codeExample": "const requestId = ++latest.current;\nconst data = await load();\nif (requestId === latest.current) setData(data);",
+          "revisionNotes": "Track request identity or abort old requests; only commit latest response.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-24",
+          "slug": "set-3-q-24",
+          "setPosition": 24,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "A child component re-renders every time its parent renders. How would you determine whether this is a problem?",
+          "answer": "A child rendering is not inherently a problem. Use the Profiler to check whether it contributes meaningfully to slow interactions or expensive commits. If it is cheap, leave it simple.",
+          "explanation": "If needed, wrap the child with React.memo and ensure its props remain referentially stable. Also check whether context or the child's own state is causing the render, because React.memo does not prevent those updates.",
+          "codeExample": "const Child = React.memo(function Child({ title }) { return <h2>{title}</h2>; });",
+          "revisionNotes": "Measure impact first; parent renders are normal; memoize only if beneficial.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-25",
+          "slug": "set-3-q-25",
+          "setPosition": 25,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you implement authentication, token refresh, and session expiration?",
+          "answer": "Use a trusted authentication flow, preferably with secure, HttpOnly, Secure, SameSite cookies for browser sessions where the backend architecture supports it. The server validates credentials and refresh tokens; the client handles authenticated UI and reacts to session expiration.",
+          "explanation": "Avoid storing long-lived sensitive tokens in localStorage when a safer cookie-based design is available. Handle refresh races with a single-flight refresh mechanism, retry eligible requests once, clear user state on failure, and enforce authorization on every server endpoint.",
+          "codeExample": "// Pseudocode: on 401, await shared refreshPromise, then retry once",
+          "revisionNotes": "Secure cookie/session design; serialize refresh; handle expiry; server-side authorization.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-26",
+          "slug": "set-3-q-26",
+          "setPosition": 26,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you build reusable components without creating excessive abstraction?",
+          "answer": "Start with a real repeated requirement and extract a component when the shared behavior or visual contract is clear. Keep the API small, expose meaningful composition points, and allow variants only when they represent genuine product needs.",
+          "explanation": "Avoid speculative generic components with many boolean props. Prefer composition and focused primitives. Revisit abstractions when consumers require many exceptions; duplication can be cheaper than a premature abstraction.",
+          "codeExample": "function Button({ variant = 'primary', children, ...props }) { return <button className={`btn btn-${variant}`} {...props}>{children}</button>; }",
+          "revisionNotes": "Extract proven repetition; favor composition; avoid speculative configuration APIs.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-27",
+          "slug": "set-3-q-27",
+          "setPosition": 27,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you design a role-based access control system in React?",
+          "answer": "Represent the authenticated user's roles or permissions in a centralized auth model. Define permission checks in reusable helpers or hooks, and use them to control navigation, page access, and individual actions.",
+          "explanation": "The UI should hide or disable unavailable actions for usability, but authorization must be enforced by the backend for every protected operation. Prefer permission-based checks over scattering role-name comparisons throughout components.",
+          "codeExample": "function Can({ permission, children }) { return hasPermission(user, permission) ? children : null; }",
+          "revisionNotes": "Centralize permission checks; UI is not a security boundary.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-28",
+          "slug": "set-3-q-28",
+          "setPosition": 28,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you handle shared state across multiple pages while keeping components maintainable?",
+          "answer": "Classify the data first: local UI state, cross-page client state, or server-owned data. Keep local state near its consumers, use a focused global store or Context for shared client state, and use a query cache for server data.",
+          "explanation": "Define clear ownership and selectors, avoid putting every value into one global store, and keep feature modules responsible for their own state transitions. Persist only state that genuinely needs to survive reloads, and clear user-specific state on logout.",
+          "codeExample": "// Example: useSelector(selectCart) and useQuery({ queryKey: ['profile'], queryFn: getProfile })",
+          "revisionNotes": "Separate client state from server state; define ownership; avoid one giant store.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-29",
+          "slug": "set-3-q-29",
+          "setPosition": 29,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you migrate a legacy class-component application to modern React?",
+          "answer": "Migrate incrementally rather than rewriting everything. Add tests around existing behavior, identify shared lifecycle logic, convert leaf components first, and replace lifecycle methods with Hooks where the semantics map cleanly.",
+          "explanation": "Watch for differences in effect timing, cleanup, derived state, and refs. Keep class components working during the migration, use codemods where safe, and measure bundle and behavior changes. Error boundaries may remain class-based.",
+          "codeExample": "function Profile() { const [user, setUser] = useState(null); useEffect(() => { loadUser().then(setUser); }, []); return <UserView user={user} />; }",
+          "revisionNotes": "Incremental migration; tests first; map lifecycle carefully; avoid big-bang rewrites.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        },
+        {
+          "id": "set-3-q-30",
+          "slug": "set-3-q-30",
+          "setPosition": 30,
+          "difficulty": "hard",
+          "topic": "Real-world scenarios and coding",
+          "question": "How would you debug a production-only React bug that you cannot reproduce locally?",
+          "answer": "Collect the exact affected version, browser, route, user actions, timestamps, and sanitized logs. Compare production configuration, feature flags, API responses, build artifacts, permissions, and browser differences with local behavior.",
+          "explanation": "Use source maps and error monitoring to recover stack traces, add targeted telemetry, and reproduce with production-like data and settings. Check race conditions, timing, caching, environment variables, SSR/hydration differences, and third-party scripts. Roll back or disable a feature if user impact is severe.",
+          "codeExample": "// Add structured diagnostics around the failing boundary and request ID",
+          "revisionNotes": "Gather evidence; compare environments; use source maps and telemetry; mitigate impact.",
+          "contentStatus": "enhanced",
+          "tags": [
+            "advanced",
+            "real-world-scenarios-and-coding"
+          ]
+        }
+      ]
+    }
+  ]
+}

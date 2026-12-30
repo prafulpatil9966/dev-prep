@@ -9,7 +9,7 @@
 // - Other same-origin GET requests (JS/CSS/images/fonts) use stale-while-
 //   revalidate so the app keeps working offline and quietly updates when
 //   a connection is available.
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = `react-interview-prep-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -29,8 +29,8 @@ self.addEventListener("install", (event) => {
       try {
         const res = await fetch("/precache-manifest.json", { cache: "no-store" });
         if (res.ok) {
-          const { routes } = await res.json();
-          await cache.addAll(routes).catch(() => {});
+          const { routes = [], assets = [] } = await res.json();
+          await cache.addAll([...routes, ...assets]).catch(() => {});
         }
       } catch {
         // Manifest not available yet (e.g. first dev run) — core shell is
@@ -77,7 +77,13 @@ async function networkFirstNavigation(request) {
     return fresh;
   } catch {
     const cached = await cache.match(request);
-    return cached || (await cache.match("/offline")) || Response.error();
+    if (cached) return cached;
+
+    const pathname = new URL(request.url).pathname.replace(/\/$/, "");
+    const htmlAlias = await cache.match(`${pathname}.html`);
+    if (htmlAlias) return htmlAlias;
+
+    return (await cache.match("/offline.html")) || (await cache.match("/offline")) || Response.error();
   }
 }
 

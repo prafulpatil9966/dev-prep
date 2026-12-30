@@ -34,6 +34,12 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "black-translucent",
     title: APP_SHORT_NAME,
+    startupImage: [
+      {
+        url: "/icons/apple-startup.png",
+        media: "(device-width: 390px) and (device-height: 844px)",
+      },
+    ],
   },
   icons: {
     icon: [

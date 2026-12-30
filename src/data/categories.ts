@@ -40,6 +40,24 @@ export const CATEGORIES: Category[] = [
     icon: "Braces",
   },
   {
+    id: "fundamentals",
+    title: "React Fundamentals",
+    description: "React, Hooks, and JavaScript fundamentals.",
+    icon: "Atom",
+  },
+  {
+    id: "hooks-architecture",
+    title: "Hooks and Architecture",
+    description: "Rendering, state management, APIs, routing, and testing.",
+    icon: "GitBranch",
+  },
+  {
+    id: "advanced",
+    title: "Advanced React",
+    description: "Rendering internals, performance, debugging, and system design.",
+    icon: "Gauge",
+  },
+  {
     id: "patterns",
     title: "Patterns & Architecture",
     description: "Composition, design patterns and folder structure.",
